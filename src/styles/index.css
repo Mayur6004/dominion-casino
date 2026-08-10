@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * "Base Runner JNL" is a licensed display font that is not bundled in this repo,
+ * so the @font-face below is disabled to avoid 404 requests. The `font-base-runner`
+ * Tailwind family falls back to "Black Ops One" (loaded via Google Fonts), which
+ * keeps the casino-style headings looking correct.
+ *
+ * To enable it: add the font files to src/assets/fonts/ and uncomment this block.
+ *
+ * @font-face {
+ *   font-family: 'Base Runner JNL';
+ *   src:
+ *     url('../assets/fonts/BaseRunnerJNL.woff2') format('woff2'),
+ *     url('../assets/fonts/BaseRunnerJNL.woff') format('woff'),
+ *     url('../assets/fonts/BaseRunnerJNL.otf') format('opentype'),
+ *     url('../assets/fonts/BaseRunnerJNL.ttf') format('truetype');
+ *   font-weight: 400;
+ *   font-style: normal;
+ *   font-display: swap;
+ * }
+ */
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+  }
+
+  /* Chrome/Safari force a light background on autofilled inputs. The browser
+     ignores `background-color`, so paint the dark theme fill via an inset
+     box-shadow and keep the text/caret white. */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-text-fill-color: #ffffff;
+    caret-color: #ffffff;
+    -webkit-box-shadow: 0 0 0 1000px #232325 inset;
+    box-shadow: 0 0 0 1000px #232325 inset;
+    /* Delay the autofill background swap effectively forever. */
+    transition: background-color 1000000s ease-in-out 0s;
+  }
+  body {
+    @apply bg-bg text-text font-sans antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #2A2A30; border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3A3A42; }
+  *:focus-visible { outline: 2px solid #A26BFF; outline-offset: 2px; border-radius: 4px; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-accent-gradient text-white hover:brightness-110 active:brightness-95 shadow-glow;
+  }
+  .btn-secondary {
+    @apply btn bg-bg-chip text-text border border-line hover:bg-bg-elevated;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-text-muted hover:text-text hover:bg-bg-chip;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-bg-chip border border-line px-3 py-1.5 text-xs font-medium text-text-muted;
+  }
+  .section-title {
+    @apply font-display text-[28px] md:text-[32px] font-bold text-text leading-tight;
+  }
+  .scroll-row {
+    @apply flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory scroll-smooth;
+    scrollbar-width: none;
+  }
+  .scroll-row::-webkit-scrollbar { display: none; }
+}
+
+/* ───────────── Login page — pink cosmic bg + 3D animation ───────────── */
+.login-left {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 80, 180, 0.55) 0%, rgba(180, 50, 200, 0.3) 30%, transparent 65%),
+    radial-gradient(ellipse at 30% 100%, rgba(120, 40, 180, 0.5) 0%, rgba(80, 30, 150, 0.25) 40%, transparent 70%),
+    linear-gradient(180deg, #2a0f3a 0%, #1a0822 50%, #15061f 100%);
+  perspective: 1200px;
+}
+
+.login-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: 0 0;
+  mask-image: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 55%, transparent 95%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 55%, transparent 95%);
+}
+
+@keyframes login-orb-float {
+  0%, 100% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+  50% { transform: translate(-50%, 30px) scale(1.08); opacity: 0.92; }
+}
+
+@keyframes login-logo-float {
+  0%, 100% { transform: translateY(0) rotateX(0deg); }
+  50% { transform: translateY(-8px) rotateX(2deg); }
+}
+
+@keyframes login-cards-float {
+  0%, 100% { transform: translateY(0) rotateX(8deg) rotateY(0deg); }
+  25% { transform: translateY(-10px) rotateX(6deg) rotateY(-2deg); }
+  50% { transform: translateY(-4px) rotateX(10deg) rotateY(0deg); }
+  75% { transform: translateY(-12px) rotateX(7deg) rotateY(2deg); }
+}
+
+.login-orb {
+  animation: login-orb-float 8s ease-in-out infinite;
+}
+
+.login-logo {
+  animation: login-logo-float 6s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.login-cards {
+  animation: login-cards-float 7s ease-in-out infinite;
+  transform-style: preserve-3d;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-orb, .login-logo, .login-cards { animation: none; }
+}
